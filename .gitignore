@@ -1,0 +1,11 @@
+.ipynb_checkpoints
+__pycache__
+.DS_Store
+.env*
+.venv/
+logs/
+uploads/
+webapp/uploads/
+webapp/cache_data/
+webapp/images/
+webapp/results/

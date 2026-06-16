@@ -1,0 +1,493 @@
+{
+  "doc_name": "GAM-RAG.pdf",
+  "structure": [
+    {
+      "title": "Introduction",
+      "node_id": "0000",
+      "start_index": 1,
+      "end_index": 2,
+      "summary": "The partial document introduces GAM-RAG, a training-free framework for Retrieval-Augmented Generation (RAG) that addresses the limitation of static, pre-built indices by accumulating retrieval experience from recurring or related queries. It proposes a lightweight, relation-free hierarchical index and a Kalman-inspired gain-adaptive memory update mechanism that balances stability and adaptability by jointly updating memory states and uncertainty estimates. The document highlights that GAM-RAG improves average performance by 3.95% over the strongest baseline and reduces inference cost by 61%, and it discusses related work on graph-based and memory-augmented RAG systems.",
+      "images": [
+        {
+          "page": 1,
+          "index": 0,
+          "path": "GAM-RAG_page1_img0.png",
+          "width": 489,
+          "height": 291,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Related Work",
+      "node_id": "0001",
+      "start_index": 2,
+      "end_index": 3,
+      "summary": "The partial document introduces GAM-RAG, a training-free framework that optimizes retrieval in Retrieval-Augmented Generation (RAG) through a gain-adaptive memory updating mechanism. It draws an analogy to human cognitive evolution, where memory guides retrieval by reinforcing effective reasoning paths and refining entity-level representations. The key challenge addressed is balancing stability and adaptability in memory updates, which is solved using a Kalman-inspired update rule that adjusts learning gain based on memory reliability (uncertainty). The document outlines the framework's three stages: graph construction and memory initialization (using entity co-occurrence and sentence-level memory with task-oriented and time-oriented vectors), memory-guided iterative retrieval (involving entity activation and semantic propagation), and uncertainty-aware dynamic memory updating. It also reviews related work, including KG-based RAG, Hybrid RAG, Graph-based RAG, and Memory-augmented RAG, highlighting limitations such as high costs, incomplete graphs, and lack of update control. The main contributions are the GAM-RAG framework, the uncertainty-aware update rule, and empirical results showing performance improvements (3.95% average, 8.19% with 5-turn memorization) and a 61% reduction in inference cost."
+    },
+    {
+      "title": "Methodology",
+      "node_id": "0002",
+      "start_index": 3,
+      "end_index": 3,
+      "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers three main methodological stages: (a) graph construction and memory initialization, which builds a hierarchical graph using entity co-occurrence and initializes sentence-level memory vectors (task-oriented and time-oriented) with adaptive reliability terms; (b) memory-guided iterative retrieval, which uses initial entity activation and memory-guided semantic propagation to iteratively retrieve evidence; and (c) uncertainty-aware dynamic memory updating (mentioned but not detailed in the provided text). The methodology emphasizes improving retrieval accuracy and reducing inference overhead without additional training.",
+      "nodes": [
+        {
+          "title": "Graph Construction and Memory Initialization",
+          "node_id": "0003",
+          "start_index": 3,
+          "end_index": 3,
+          "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers three main methodological stages: (a) graph construction and memory initialization, which builds a hierarchical graph using entity co-occurrence and initializes sentence-level memory vectors (task-oriented and time-oriented) with adaptive reliability terms; (b) memory-guided iterative retrieval, which uses initial entity activation and memory-guided semantic propagation to iteratively retrieve evidence; and (c) uncertainty-aware dynamic memory updating (mentioned but not detailed in the provided text). The methodology emphasizes improving retrieval accuracy and reducing inference overhead without additional training.",
+          "nodes": [
+            {
+              "title": "GRAPH CONSTRUCTION",
+              "node_id": "0004",
+              "start_index": 3,
+              "end_index": 3,
+              "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers three main methodological stages: (a) graph construction and memory initialization, where a hierarchical graph is built using entity co-occurrence and sentence-level memory vectors (task-oriented and time-oriented) are initialized; (b) memory-guided iterative retrieval, which includes initial entity activation and memory-guided semantic propagation to leverage accumulated experience for improved retrieval; and (c) uncertainty-aware dynamic memory updating, implied as the third stage. The methodology emphasizes reducing inference overhead and improving retrieval accuracy without additional training."
+            },
+            {
+              "title": "MEMORY INITIALIZATION",
+              "node_id": "0005",
+              "start_index": 3,
+              "end_index": 3,
+              "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers the methodology, which includes three main stages: (a) graph construction and memory initialization, (b) memory-guided iterative retrieval, and (c) uncertainty-aware dynamic memory updating. Specifically, it details graph construction using entity co-occurrence and a hierarchical graph, memory initialization with task-oriented and time-oriented memory vectors, and the memory-guided iterative retrieval process involving initial entity activation and memory-guided semantic propagation."
+            }
+          ]
+        },
+        {
+          "title": "Memory-Guided Iterative Retrieval",
+          "node_id": "0006",
+          "start_index": 3,
+          "end_index": 3,
+          "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers three main methodological stages: (a) graph construction and memory initialization, which builds a hierarchical graph using entity co-occurrence and initializes sentence-level memory vectors (task-oriented and time-oriented) with adaptive reliability terms; (b) memory-guided iterative retrieval, which uses initial entity activation and memory-guided semantic propagation to iteratively retrieve evidence; and (c) uncertainty-aware dynamic memory updating (mentioned but not detailed in the provided text). The methodology emphasizes improving retrieval accuracy and reducing inference overhead without additional training.",
+          "nodes": [
+            {
+              "title": "INITIAL ENTITY ACTIVATION",
+              "node_id": "0007",
+              "start_index": 3,
+              "end_index": 3,
+              "summary": "The partial document introduces GAM-RAG, a Gain-Adaptive Memory framework for retrieval-augmented generation. It covers three main methodological stages: (a) graph construction and memory initialization, which builds a hierarchical graph using entity co-occurrence and initializes sentence-level memory vectors (task-oriented and time-oriented) with adaptive reliability terms; (b) memory-guided iterative retrieval, which uses initial entity activation and memory-guided semantic propagation to iteratively retrieve evidence; and (c) uncertainty-aware dynamic memory updating (mentioned but not detailed in the provided text). The methodology emphasizes improving retrieval accuracy and reducing inference overhead without additional training."
+            },
+            {
+              "title": "MEMORY-GUIDED SEMANTIC PROPAGATION",
+              "node_id": "0008",
+              "start_index": 3,
+              "end_index": 4,
+              "summary": "The partial document introduces GAM-RAG, a training-free, gain-adaptive memory framework for retrieval-augmented generation. It covers three main stages: (a) graph construction and memory initialization using entity co-occurrence and sentence-level memory vectors (task-oriented and time-oriented), (b) memory-guided iterative retrieval that propagates scores through entity-sentence-passage links with adaptive gating, and (c) uncertainty-aware dynamic memory updating inspired by Kalman filters to adjust memory states and perplexities online based on LLM feedback.",
+              "images": [
+                {
+                  "page": 4,
+                  "index": 1,
+                  "path": "GAM-RAG_page4_img1.png",
+                  "width": 1011,
+                  "height": 474,
+                  "description": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Uncertainty-aware Dynamic Memory Updating",
+          "node_id": "0009",
+          "start_index": 4,
+          "end_index": 5,
+          "summary": "The partial document describes GAM-RAG, a training-free, gain-adaptive memory system for retrieval-augmented generation. Key points include: an overview of the method using iterative graph propagation and Kalman-inspired gain updates; formulas for sentence scoring and passage retrieval; a multi-hop evidence activation process; and a detailed explanation of uncertainty-aware dynamic memory updating, including residual computation, Kalman gain with asymmetric observation noise, state and perplexity updates, and the dynamics of fast warm-up versus damped refinement. The document also outlines experimental settings across multi-hop QA, time-sensitive QA, and domain-specific QA datasets.",
+          "nodes": [
+            {
+              "title": "KALMAN-INSPIRED MEMORY UPDATE",
+              "node_id": "0010",
+              "start_index": 5,
+              "end_index": 5,
+              "summary": "The partial document describes GAM-RAG, a method for adaptive memory updates in retrieval-augmented generation. It covers a Kalman-inspired memory update mechanism that uses residuals, asymmetric observation noise, and Kalman gain to adjust memory states and perplexities, enabling fast warm-up and damped refinement. It also outlines experimental settings for evaluating the method on multi-hop QA, time-sensitive QA, and domain-specific QA datasets.",
+              "images": [
+                {
+                  "page": 5,
+                  "index": 2,
+                  "path": "GAM-RAG_page5_img2.png",
+                  "width": 488,
+                  "height": 276,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "title": "DYNAMICS OF VARIABLES",
+              "node_id": "0011",
+              "start_index": 5,
+              "end_index": 5,
+              "summary": "The partial document describes GAM-RAG, a method for adaptive memory updates in retrieval-augmented generation. It introduces a Kalman-inspired memory update mechanism that uses residuals, asymmetric observation noise, and Kalman gain to adjust memory states and perplexities, enabling fast warm-up and damped refinement. The document also outlines experimental settings for evaluating the method on multi-hop QA, time-sensitive QA, and domain-specific QA datasets.",
+              "images": [
+                {
+                  "page": 5,
+                  "index": 2,
+                  "path": "GAM-RAG_page5_img2.png",
+                  "width": 488,
+                  "height": 276,
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "images": [
+            {
+              "page": 4,
+              "index": 1,
+              "path": "GAM-RAG_page4_img1.png",
+              "width": 1011,
+              "height": 474,
+              "description": ""
+            },
+            {
+              "page": 5,
+              "index": 2,
+              "path": "GAM-RAG_page5_img2.png",
+              "width": 488,
+              "height": 276,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experiment",
+      "node_id": "0012",
+      "start_index": 5,
+      "end_index": 5,
+      "summary": "The partial document describes GAM-RAG, a method for adaptive memory updates in retrieval-augmented generation. It introduces a Kalman-inspired memory update mechanism that uses residuals, asymmetric observation noise, and Kalman gain to adjust memory states and perplexities, enabling fast warm-up and damped refinement. The document also outlines experimental settings for evaluating the method on multi-hop QA, time-sensitive QA, and domain-specific QA datasets.",
+      "nodes": [
+        {
+          "title": "Experimental Settings",
+          "node_id": "0013",
+          "start_index": 5,
+          "end_index": 6,
+          "summary": "The partial document describes GAM-RAG, a retrieval-augmented generation method that uses a Kalman-inspired memory update mechanism with adaptive gain control. Key points include: (1) a memory update process using residuals, asymmetric observation noise, and Kalman gain to adjust sentence memory states based on LLM judge feedback; (2) dynamics of fast warm-up and damped refinement for memory stability; (3) experimental settings covering multi-hop QA, time-sensitive QA, and domain-specific QA datasets; (4) comparisons against standard LLM, vanilla RAG, and GraphRAG-style baselines; and (5) main results showing GAM-RAG outperforms baselines on multi-hop and domain QA, with improvements from memory stabilization over multiple retrieval episodes.",
+          "images": [
+            {
+              "page": 5,
+              "index": 2,
+              "path": "GAM-RAG_page5_img2.png",
+              "width": 488,
+              "height": 276,
+              "description": ""
+            },
+            {
+              "page": 6,
+              "index": 3,
+              "path": "GAM-RAG_page6_img3.png",
+              "width": 1008,
+              "height": 365,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "title": "Main Results",
+          "node_id": "0014",
+          "start_index": 6,
+          "end_index": 7,
+          "summary": "The partial document presents GAM-RAG, a method for retrieval-augmented generation, and focuses on its evaluation against various baselines. The main points covered include:\n\n- A performance comparison table (Table 1) showing GPT-Acc and Contain-Acc scores on five QA benchmarks (2Wiki, HotpotQA, MuSiQue, TimeQA, Medical), where GAM-RAG achieves the best or second-best results, with improvements from multi-turn memorization.\n- Descriptions of baseline methods: Standard LLM (Direct Answering, CoT), Vanilla RAG (using different embedding models), and GraphRAG-style methods (GFM-RAG, HippoRAG2, LinearRAG, PoG, DyG-RAG, REMINDRAG).\n- Metrics and implementation details: effectiveness measured by LLM judge and Contain-Acc, efficiency via token consumption and latency, and use of Llama-3.3-70B-Instruct backbone with all-mpnet-base-v2 embedding.\n- Main results highlighting GAM-RAG's gains on multi-hop and domain QA, especially on MuSiQue, and its second-best performance on time-sensitive TimeQA.\n- Efficiency and robustness analysis (Table 2) on 2Wiki, showing GAM-RAG's low indexing cost, reduced online latency via memory-guided traversal, and improved robustness across Same, Similar, and Different Query scenarios after memorization turns.\n- An ablation study (Figure 4) examining long-term memorization over 10 turns, testing variants without task memory, time memory, perplexity scaling, or gain update, showing consistent upward accuracy trends for the full model.",
+          "images": [
+            {
+              "page": 6,
+              "index": 3,
+              "path": "GAM-RAG_page6_img3.png",
+              "width": 1008,
+              "height": 365,
+              "description": ""
+            },
+            {
+              "page": 7,
+              "index": 4,
+              "path": "GAM-RAG_page7_img4.png",
+              "width": 1020,
+              "height": 312,
+              "description": ""
+            },
+            {
+              "page": 7,
+              "index": 5,
+              "path": "GAM-RAG_page7_img5.png",
+              "width": 486,
+              "height": 343,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "title": "Ablation Study",
+          "node_id": "0015",
+          "start_index": 7,
+          "end_index": 8,
+          "summary": "The partial document describes GAM-RAG, a retrieval-augmented generation framework with gain-adaptive memory. Main points covered include: efficiency and robustness analysis comparing GAM-RAG to baselines on the 2Wiki dataset, showing lower indexing costs and improved online latency and accuracy after memorization; robustness under three query scenarios (Same, Similar, Different); ablation study on long-term memorization examining the impact of task memory, time memory, perplexity, and gain scheduling; a case study visualizing sentence-memory trajectories showing separation of supportive and non-supportive sentences; search space analysis varying activated sentences and entities; and the conclusion summarizing GAM-RAG as an experience-driven framework with a relation-free hierarchical index.",
+          "images": [
+            {
+              "page": 7,
+              "index": 4,
+              "path": "GAM-RAG_page7_img4.png",
+              "width": 1020,
+              "height": 312,
+              "description": ""
+            },
+            {
+              "page": 7,
+              "index": 5,
+              "path": "GAM-RAG_page7_img5.png",
+              "width": 486,
+              "height": 343,
+              "description": ""
+            },
+            {
+              "page": 8,
+              "index": 6,
+              "path": "GAM-RAG_page8_img6.png",
+              "width": 483,
+              "height": 399,
+              "description": ""
+            },
+            {
+              "page": 8,
+              "index": 7,
+              "path": "GAM-RAG_page8_img7.png",
+              "width": 480,
+              "height": 312,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "title": "Case Study Of Memory",
+          "node_id": "0016",
+          "start_index": 8,
+          "end_index": 8,
+          "summary": "The partial document covers the following main points: an analysis of sentence-memory trajectories in GAM-RAG, showing how supportive and non-supportive sentences are separated over iterations; a discussion of the effects of task vs. time memories, perplexity, and gain scheduling on retrieval performance; a case study visualizing memory evolution using PCA; a search space analysis examining the impact of varying the number of activated sentences and entities per iteration; and the conclusion introducing GAM-RAG as an experience-driven RAG framework with a relation-free hierarchical index.",
+          "images": [
+            {
+              "page": 8,
+              "index": 6,
+              "path": "GAM-RAG_page8_img6.png",
+              "width": 483,
+              "height": 399,
+              "description": ""
+            },
+            {
+              "page": 8,
+              "index": 7,
+              "path": "GAM-RAG_page8_img7.png",
+              "width": 480,
+              "height": 312,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "title": "Search Space Analysis",
+          "node_id": "0017",
+          "start_index": 8,
+          "end_index": 8,
+          "summary": "The partial document covers the following main points: an analysis of sentence-memory trajectories in GAM-RAG, showing how supportive and non-supportive sentences are separated over iterations; a discussion of the effects of task vs. time memories, perplexity, and gain scheduling on retrieval performance; a case study visualizing memory evolution using PCA; a search space analysis examining the impact of varying the number of activated sentences and entities per iteration; and the conclusion introducing GAM-RAG as an experience-driven RAG framework with a relation-free hierarchical index.",
+          "images": [
+            {
+              "page": 8,
+              "index": 6,
+              "path": "GAM-RAG_page8_img6.png",
+              "width": 483,
+              "height": 399,
+              "description": ""
+            },
+            {
+              "page": 8,
+              "index": 7,
+              "path": "GAM-RAG_page8_img7.png",
+              "width": 480,
+              "height": 312,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "page": 5,
+          "index": 2,
+          "path": "GAM-RAG_page5_img2.png",
+          "width": 488,
+          "height": 276,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Conclusion",
+      "node_id": "0018",
+      "start_index": 8,
+      "end_index": 9,
+      "summary": "The partial document describes GAM-RAG, a framework for retrieval-augmented generation that uses gain-adaptive memory to evolve retrieval over time. Key points include: (1) a case study visualizing sentence-memory trajectories, showing supportive sentences move toward queries while non-supportive ones are pushed away; (2) analysis of search space by varying activated sentences and entities, finding moderate expansion improves evidence coverage but excessive expansion introduces noise; (3) the conclusion highlighting GAM-RAG's experience-driven, relation-free hierarchical index with online memory updates and uncertainty-aware gain modulation; and (4) an impact statement on advancing dynamic memory mechanisms for large language models.",
+      "images": [
+        {
+          "page": 8,
+          "index": 6,
+          "path": "GAM-RAG_page8_img6.png",
+          "width": 483,
+          "height": 399,
+          "description": ""
+        },
+        {
+          "page": 8,
+          "index": 7,
+          "path": "GAM-RAG_page8_img7.png",
+          "width": 480,
+          "height": 312,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Impact Statement",
+      "node_id": "0019",
+      "start_index": 9,
+      "end_index": 12,
+      "summary": "The partial document introduces GAM-RAG, a gain-adaptive memory mechanism for evolving retrieval in Retrieval-Augmented Generation (RAG). It describes a Kalman-inspired, uncertainty-aware gain that modulates updates to sentence-level and time memories online, enabling quick adaptation while remaining robust to noisy feedback. The method improves accuracy and lowers inference cost on multi-hop and time-sensitive QA tasks, supporting training-free evolutionary retrieval. The document also includes an impact statement, references, and a theoretical analysis section that provides a sufficient condition for memory attraction and repulsion, including a 1D projected-state recursion and corollary for choosing observation-noise level to guarantee attraction or repulsion after consistent episodes."
+    },
+    {
+      "title": "Theoretical Analysis",
+      "node_id": "0020",
+      "start_index": 12,
+      "end_index": 12,
+      "summary": "The partial document introduces GAM-RAG, a gain-adaptive memory mechanism for evolving retrieval in retrieval-augmented generation. It presents a theoretical analysis, specifically a sufficient condition for memory attraction and repulsion. Key points include: defining a query class as a spherical cap, assuming consistent feedback on a query class, and proving a 1D projected-state recursion showing that the memory state moves monotonically toward a target (supportive or non-supportive). It also provides a corollary on choosing the observation-noise level R to guarantee attraction or repulsion after a number of episodes, with bounds on the projected support.",
+      "nodes": [
+        {
+          "title": "A Sufficient Condition for Memory Attraction/Repulsion",
+          "node_id": "0021",
+          "start_index": 12,
+          "end_index": 13,
+          "summary": "The partial document covers the theoretical foundation of GAM-RAG's gain-adaptive memory update, including a sufficient condition for memory attraction and repulsion based on consistent feedback, a 1D projected-state recursion, and corollaries for choosing observation noise to guarantee attraction or repulsion. It also provides dataset details for five benchmarks (HotpotQA, 2Wiki, MuSiQue, TimeQA, Medical) and implementation details for key parameters such as search depth, memory update noise (asymmetric Rpos and Rneg), and per-hop expansion breadth.",
+          "images": [
+            {
+              "page": 13,
+              "index": 8,
+              "path": "GAM-RAG_page13_img8.png",
+              "width": 750,
+              "height": 153,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dataset details.",
+      "node_id": "0022",
+      "start_index": 13,
+      "end_index": 13,
+      "summary": "The partial document introduces GAM-RAG, a gain-adaptive memory system for evolving retrieval in retrieval-augmented generation. It presents a dataset summary table (Table 3) covering five benchmarks: HotpotQA, 2Wiki, MuSiQue, TimeQA, and Medical (GraphRAG-Bench), detailing their settings, corpora, and evaluation question counts. The document then explains the formalization of attraction and repulsion in memory updates (Eq. 21 and 22), including asymmetric observation noise. It provides dataset descriptions for each benchmark, highlighting their characteristics and challenges. Finally, it covers implementation details, including search depth (I), memory update noise parameters (R_pos, R_neg), and per-hop expansion breadth settings.",
+      "images": [
+        {
+          "page": 13,
+          "index": 8,
+          "path": "GAM-RAG_page13_img8.png",
+          "width": 750,
+          "height": 153,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Implementation details.",
+      "node_id": "0023",
+      "start_index": 13,
+      "end_index": 14,
+      "summary": "The partial document describes the GAM-RAG system, focusing on dataset summaries and evaluation splits for five QA benchmarks (HotpotQA, 2Wiki, MuSiQue, TimeQA, Medical), implementation details including search depth, memory update noise, expansion breadth, and scoring fusion, robustness setups for similar and different query types, and additional experiments on the effect of sentence embedding models.",
+      "images": [
+        {
+          "page": 13,
+          "index": 8,
+          "path": "GAM-RAG_page13_img8.png",
+          "width": 750,
+          "height": 153,
+          "description": ""
+        },
+        {
+          "page": 14,
+          "index": 9,
+          "path": "GAM-RAG_page14_img9.png",
+          "width": 874,
+          "height": 205,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Robustness Setup: Similar vs. Different Queries",
+      "node_id": "0024",
+      "start_index": 14,
+      "end_index": 14,
+      "summary": "The partial document covers the evaluation of different sentence embedding models on vanilla dense-retrieval RAG using GPT-Acc across five QA benchmarks, showing small performance differences and consistent rankings. It also discusses passage-level scoring fusion with a weak dense-retrieval prior, initialization of memory uncertainty, and robustness setups for similar and different queries. Additional experiments confirm the robustness of the dense-retrieval backbone to embedding choice, leading to the adoption of all-mpnet-base-v2 as the default model. The document includes prompt templates for time extraction, sufficiency verification, observation signals, and answer generation.",
+      "images": [
+        {
+          "page": 14,
+          "index": 9,
+          "path": "GAM-RAG_page14_img9.png",
+          "width": 874,
+          "height": 205,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Additional Experiments",
+      "node_id": "0025",
+      "start_index": 14,
+      "end_index": 14,
+      "summary": "The partial document covers the evaluation of different sentence embedding models on vanilla dense-retrieval RAG using GPT-Acc across five QA benchmarks, showing small performance differences and consistent rankings. It also discusses passage-level scoring fusion with a weak dense-retrieval prior, initialization of memory uncertainty, and robustness setups for similar and different queries. Additional experiments confirm the robustness of the dense-retrieval backbone to embedding choice, leading to the adoption of all-mpnet-base-v2 as the default model. The document includes prompt templates for time extraction, sufficiency verification, observation signals, and answer generation.",
+      "nodes": [
+        {
+          "title": "Effect of sentence embedding models.",
+          "node_id": "0026",
+          "start_index": 14,
+          "end_index": 14,
+          "summary": "The partial document covers the evaluation of different sentence embedding models on vanilla dense-retrieval RAG using GPT-Acc across five QA benchmarks, showing small performance differences and consistent rankings. It also discusses passage-level scoring fusion with a weak dense-retrieval prior, initialization of memory uncertainty, and robustness setups for similar and different queries. Additional experiments confirm the robustness of the dense-retrieval backbone to embedding choice, leading to the adoption of all-mpnet-base-v2 as the default model. The document includes prompt templates for time extraction, sufficiency verification, observation signals, and answer generation.",
+          "images": [
+            {
+              "page": 14,
+              "index": 9,
+              "path": "GAM-RAG_page14_img9.png",
+              "width": 874,
+              "height": 205,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "images": [
+        {
+          "page": 14,
+          "index": 9,
+          "path": "GAM-RAG_page14_img9.png",
+          "width": 874,
+          "height": 205,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "title": "Prompts",
+      "node_id": "0027",
+      "start_index": 14,
+      "end_index": 15,
+      "summary": "The partial document covers the following main points: the introduction of GAM-RAG (Gain-Adaptive Memory for Evolving Retrieval), a table comparing the effect of different sentence embedding models on vanilla dense-retrieval RAG across five QA benchmarks, technical details on passage-level scoring fusion and initialization of memory uncertainty, a robustness setup distinguishing between similar (paraphrased) and different (same type, different semantics) queries, additional experiments on the effect of sentence embedding models (concluding that all-mpnet-base-v2 is adopted as default), and a set of prompt templates for time extraction, sufficiency verification, sentence observation signal, final answer generation, and similar question rewriting.",
+      "images": [
+        {
+          "page": 14,
+          "index": 9,
+          "path": "GAM-RAG_page14_img9.png",
+          "width": 874,
+          "height": 205,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
